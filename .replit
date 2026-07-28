@@ -1,0 +1,48 @@
+modules = ["python-3.11", "postgresql-16"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["cargo", "libiconv", "libxcrypt", "openssl", "pkg-config", "postgresql", "rustc", "sqlite", "zip"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Telegram Bot"
+
+[[workflows.workflow]]
+name = "Telegram Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python bot/main.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[deployment]
+deploymentTarget = "vm"
+run = ["python", "bot/main.py"]
+
+[userenv]
+
+[userenv.shared]
+EXTRA_API_1_ID = "24858081"
+EXTRA_API_1_HASH = "bc375f9cd0a8611ecda2a2afa122c61c"
+EXTRA_API_2_ID = "24848351"
+EXTRA_API_2_HASH = "cdea1a3bb075d5502b6bbac1ac1ed5c2"
+EXTRA_API_3_ID = "28063524"
+EXTRA_API_3_HASH = "91baea7f5fed60e1efe1797b82a3df72"
+EXTRA_API_4_ID = "33932983"
+EXTRA_API_4_HASH = "d31d0949f9584dd6b4b4a39ab51cc7a3"
+EXTRA_API_5_ID = "33749082"
+EXTRA_API_5_HASH = "807b59bac5c02be4cacc3d469e367e8b"
